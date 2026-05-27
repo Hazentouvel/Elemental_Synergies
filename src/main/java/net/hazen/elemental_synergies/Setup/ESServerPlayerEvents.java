@@ -103,6 +103,10 @@ public class ESServerPlayerEvents {
             livingEntity.clearFire();
             event.setCanceled(true);
         }
+        if ((livingEntity instanceof ServerPlayer || livingEntity instanceof IMagicEntity) && isWearingFullSupremeCalamitasSet(livingEntity) && event.getSource().is(DamageTypeTags.IS_FIRE)) {
+            livingEntity.clearFire();
+            event.setCanceled(true);
+        }
         if (!event.getEntity().getItemBySlot(EquipmentSlot.LEGS).isEmpty() && event.getEntity().getItemBySlot(EquipmentSlot.LEGS).getItem() == ESItemRegistry.MALEDICTUS_LEGGINGS.get()) {
             if (event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
                 if (event.getEntity().getRandom().nextFloat() < 0.15F) {
@@ -474,76 +478,63 @@ public class ESServerPlayerEvents {
         }
 
         @SubscribeEvent
-        public static void scyllaLightningBonus(ProjectileImpactEvent event) {
-            if (!(event.getRayTraceResult() instanceof BlockHitResult blockHit)) {
+        public static void scyllaSetBonus(ProjectileImpactEvent event) {
+            if (!(event.getProjectile() instanceof Projectile projectile)) {
                 return;
             }
-            Projectile projectile = event.getProjectile();
-            if (!(projectile instanceof AbstractMagicProjectile magicProjectile)) {
+            if (!(event.getRayTraceResult() instanceof BlockHitResult blockHitResult)) {
                 return;
             }
-            DamageSource damageSource = magicProjectile.damageSources().source(
-                    ISSDamageTypes.LIGHTNING_MAGIC,
-                    magicProjectile,
-                    magicProjectile.getOwner()
-            );
-            if (!damageSource.is(ISSDamageTypes.LIGHTNING_MAGIC) || !damageSource.is(DamageTypeTags.IS_LIGHTNING) || !damageSource.is(CMDamageTypes.LIGHTNING)) {
-                return;
-            }
-
             Entity owner = projectile.getOwner();
-
-            if (!(owner instanceof LivingEntity livingAttacker)) {
+            if (!(owner instanceof LivingEntity livingOwner)) {
                 return;
             }
-
-            if (!isWearingFullScyllaSet(livingAttacker)) {
+            if (!isWearingFullScyllaSet(livingOwner)) {
                 return;
             }
-
-            if (!(livingAttacker.level() instanceof ServerLevel serverLevel)) {
+            if (!(projectile instanceof AbstractMagicProjectile)) {
                 return;
             }
+            if (!(projectile.level() instanceof ServerLevel serverLevel)) {
+                return;
+            }
+            Item helmet = livingOwner.getItemBySlot(EquipmentSlot.HEAD).getItem();
 
-            Item helmet = livingAttacker.getItemBySlot(EquipmentSlot.HEAD).getItem();
-
-            if (livingAttacker instanceof Player player) {
+            // Cooldown check
+            if (livingOwner instanceof Player player) {
 
                 if (player.getCooldowns().isOnCooldown(helmet)) {
                     return;
                 }
 
+                // 4 second cooldown
                 player.getCooldowns().addCooldown(helmet, 80);
             }
 
-            Vec3 pos = blockHit.getLocation();
-
-            float lightningPower = 1.0F;
-
-            try {
-                lightningPower = (float) livingAttacker.getAttributeValue(
-                        AttributeRegistry.LIGHTNING_SPELL_POWER
-                );
-            } catch (Exception ignored) {
-            }
-
-            float damage = 4.0F + lightningPower;
-
+            Vec3 pos = blockHitResult.getLocation();
             Lightning_Area_Effect_Entity areaEffect = new Lightning_Area_Effect_Entity(serverLevel, pos.x, pos.y, pos.z);
 
-            areaEffect.setOwner(livingAttacker);
+            areaEffect.setOwner(livingOwner);
+
             areaEffect.setRadius(4.0F);
             areaEffect.setRadiusOnUse(-0.5F);
             areaEffect.setWaitTime(8);
             areaEffect.setDuration(40);
             areaEffect.setRadiusPerTick(-areaEffect.getRadius() / areaEffect.getDuration());
 
+            float lightningPower = 1.0F;
+
+            try {
+                lightningPower = (float) livingOwner.getAttributeValue(
+                        AttributeRegistry.LIGHTNING_SPELL_POWER
+                );
+            } catch (Exception ignored) {
+            }
+
+            areaEffect.setDamage(4.0F + (1F * lightningPower));
             serverLevel.addFreshEntity(areaEffect);
 
-            // Lightning storm
-            Lightning_Storm_Entity lightningStorm = new Lightning_Storm_Entity(serverLevel, pos.x, pos.y, pos.z, 0.0F, 8, damage, 0.02F, livingAttacker, 2.5F);
-
-            serverLevel.addFreshEntity(lightningStorm);
+            Vec3 center = pos.add(0, 0.15F, 0);
         }
 
     }

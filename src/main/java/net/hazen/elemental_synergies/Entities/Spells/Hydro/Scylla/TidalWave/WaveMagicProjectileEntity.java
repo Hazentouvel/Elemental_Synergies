@@ -289,19 +289,12 @@ public class WaveMagicProjectileEntity extends AbstractMagicProjectile {
             this.attackEntities((double)1.5F, (double)Mth.sin(this.getYRot() * ((float)Math.PI / 180F)), (double)(-Mth.cos(this.getYRot() * ((float)Math.PI / 180F))));
         }
 
-        double speed = f * f * 0.35F;
+        Vec3 directionVec = (new Vec3(0.0F, 0.0F, f * f * 0.35F))
+                .yRot((float) Math.toRadians(-this.getYRot()));
 
-        float yawRad = this.getYRot() * ((float)Math.PI / 180F);
-
-        Vec3 movement = new Vec3(
-                -Mth.sin(yawRad) * speed,
-                this.getDeltaMovement().y,
-                Mth.cos(yawRad) * speed
-        );
-
-        this.setDeltaMovement(movement);
-
+        Vec3 movement = this.getDeltaMovement().scale(0.9F).add(directionVec);
         this.move(MoverType.SELF, movement);
+        this.setDeltaMovement(movement.multiply(0.99F, 0.98F, 0.99F));
     }
 
     protected void attackEntities(double strength, double x, double z) {

@@ -49,6 +49,7 @@ public class TidalWaveSpell extends HydroSpells {
                 .setSchoolResource(ASSchoolRegistry.HYDRO_RESOURCE)
                 .setMaxLevel(5)
                 .setCooldownSeconds((double)16.0F)
+                .setAllowCrafting(false)
                 .build();
         this.manaCostPerLevel = 10;
         this.baseSpellPower = 8;
@@ -85,70 +86,82 @@ public class TidalWaveSpell extends HydroSpells {
         Vec3 spawn = Utils.moveToRelativeGroundLevel(level, entity.getEyePosition().add(entity.getForward().multiply(1.0D, 0.0D, 1.0D)), 1);
 
         BlockPos bpos = BlockPos.containing(spawn);
-        ((ServerLevel) level).sendParticles((new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(bpos))).setPos(bpos), spawn.x, spawn.y, spawn.z, 40, 0.0D, 0.0D, 0.0D, 0.2D + (0.05F * spellLevel));
+        ((ServerLevel) level).sendParticles(
+                (new BlockParticleOption(ParticleTypes.BLOCK, level.getBlockState(bpos))).setPos(bpos),
+                spawn.x, spawn.y, spawn.z, 40, 0.0D, 0.0D, 0.0D,
+                0.2D + (0.05F * spellLevel)
+        );
 
         TidalWaveStomp stomp = new TidalWaveStomp(level, this.getRange(spellLevel, entity), entity.getYRot());
-
         stomp.moveTo(spawn);
         stomp.setDamage(this.getDamage(spellLevel, entity));
         stomp.setExplosionRadius(this.getEntityPowerMultiplier(entity));
         stomp.setOwner(entity);
         level.addFreshEntity(stomp);
+
         int waveCount = Math.min(1 + ((spellLevel - 1) * 2), 5);
+        // Compute the right-side perpendicular spawn offset, same as Ceraunus
+        float yawRadians = (float) Math.toRadians(90.0F + entity.getYRot());
+        double vecX = Math.cos(yawRadians);
+        double vecZ = Math.sin(yawRadians);
+        double spawnDistance = 2.0D;
+        double spawnX = spawn.x + vecX * spawnDistance;
+        double spawnY = spawn.y;
+        double spawnZ = spawn.z + vecZ * spawnDistance;
 
+        int frontCount = Math.min(waveCount, 3);
+        boolean hasRearWaves = waveCount == 5;
         float angleStep = 14.0F;
+        double frontFirstOffset = ((double)(frontCount - 1) / 2.0D) * angleStep;
 
-        double firstAngleOffset =
-                ((double)(waveCount - 1) / 2.0D) * angleStep;
-
-        double spawnDistance = 1.5D;
-
-        for (int i = 0; i < waveCount; i++) {
-
-            double angle =
-                    entity.getYRot()
-                            - firstAngleOffset
-                            + (i * angleStep);
-
+        for (int i = 0; i < frontCount; i++) {
+            double angle = entity.getYRot() - frontFirstOffset + (i * angleStep);
             double rad = Math.toRadians(angle);
-
             double dx = -Math.sin(rad);
             double dz = Math.cos(rad);
 
-            double spawnX = spawn.x + dx * spawnDistance;
-            double spawnY = spawn.y;
-            double spawnZ = spawn.z + dz * spawnDistance;
-
-            // Push rear waves backward at 5 waves
-            if (waveCount == 5 && i >= 3) {
-
-                double backRad = Math.toRadians(entity.getYRot());
-
-                spawnX -= -Math.sin(backRad) * 4.0D;
-                spawnZ -=  Math.cos(backRad) * 4.0D;
-            }
-
-            WaveMagicProjectileEntity wave =
-                    new WaveMagicProjectileEntity(
-                            level,
-                            entity,
-                            100,
-                            this.getDamage(spellLevel, entity)
-                    );
-
-            wave.setPos(spawnX, spawnY, spawnZ);
-
-            wave.setState(1);
-
-            wave.setYRot(
-                    -((float)(Mth.atan2(dx, dz) * (180D / Math.PI)))
+            WaveMagicProjectileEntity wave = new WaveMagicProjectileEntity(
+                    level, entity, 100, this.getDamage(spellLevel, entity)
             );
-
+            wave.setPos(spawnX, spawnY, spawnZ);
+            wave.setState(1);
+            wave.setYRot(-((float)(Mth.atan2(dx, dz) * (180D / Math.PI))));
             level.addFreshEntity(wave);
+        }
+
+        if (hasRearWaves) {
+            double baseRad = Math.toRadians(entity.getYRot());
+            double forwardX = -Math.sin(baseRad);
+            double forwardZ =  Math.cos(baseRad);
+            double backOffset = 3.0D;
+
+            double[] rearAngles = {
+                    entity.getYRot() - angleStep,
+                    entity.getYRot() + angleStep
+            };
+
+            for (double angle : rearAngles) {
+                double rad = Math.toRadians(angle);
+                double dx = -Math.sin(rad);
+                double dz = Math.cos(rad);
+
+                WaveMagicProjectileEntity wave = new WaveMagicProjectileEntity(
+                        level, entity, 100, this.getDamage(spellLevel, entity)
+                );
+                wave.setPos(
+                        spawnX - forwardX * backOffset,
+                        spawnY,
+                        spawnZ - forwardZ * backOffset
+                );
+                wave.setState(1);
+                wave.setYRot(-((float)(Mth.atan2(dx, dz) * (180D / Math.PI))));
+                level.addFreshEntity(wave);
+            }
         }
 
         super.onCast(level, spellLevel, entity, castSource, playerMagicData);
     }
+
     private float getDamage(int spellLevel, LivingEntity caster) {
         return this.getSpellPower(spellLevel, caster);
     }

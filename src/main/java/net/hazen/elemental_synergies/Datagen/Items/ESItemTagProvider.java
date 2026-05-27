@@ -133,6 +133,30 @@ public class ESItemTagProvider extends ItemTagsProvider {
                 )
         ;
 
+        tag(HLTags.HELMETS)
+                .addTag(
+                        ESTags.ASCENSION_HELMET
+                )
+        ;
+
+        tag(HLTags.CHESTPLATES)
+                .addTag(
+                        ESTags.ASCENSION_CHESTPLATE
+                )
+        ;
+
+        tag(HLTags.LEGGINGS)
+                .addTag(
+                        ESTags.ASCENSION_LEGGINGS
+                )
+        ;
+
+        tag(HLTags.BOOTS)
+                .addTag(
+                        ESTags.ASCENSION_BOOTS
+                )
+        ;
+
         tag(ESTags.ASCENSION_HELMET)
                 .add(
                         ESItemRegistry.SUPREME_CALAMITAS_HELMET.get(),

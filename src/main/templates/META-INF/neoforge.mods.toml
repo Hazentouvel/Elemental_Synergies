@@ -11,6 +11,7 @@ displayName="${mod_name}" #mandatory
 authors="${mod_authors}" #optional
 description='''${mod_description}'''
 enumExtensions="META-INF/enumextensions.json"
+config="elemental_synergies.mixins.json"
 
 [[dependencies.${mod_id}]] #optional
 modId="neoforge" #mandatory

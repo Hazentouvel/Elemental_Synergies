@@ -3,6 +3,7 @@ package net.hazen.elemental_synergies.Spells.Schools.Fire.SupremeCalamitas;
 import io.redspace.ironsspellbooks.api.config.DefaultConfig;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
-import net.hazen.elemental_synergies.ESUtilities.SubSchools.ESSubSchoolRegistry;
+
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimflameBolt.BrimflameBolt;
 import net.hazen.elemental_synergies.Registries.ESSounds;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.BrimstoneSpells;
@@ -52,7 +53,7 @@ public class BrimflameBoltSpell extends BrimstoneSpells {
     public BrimflameBoltSpell() {
         this.defaultConfig = (new DefaultConfig())
                 .setMinRarity(SpellRarity.COMMON)
-                .setSchoolResource(ESSubSchoolRegistry.BRIMSTONE_RESOURCE)
+                .setSchoolResource(SchoolRegistry.FIRE_RESOURCE)
                 .setMaxLevel(10)
                 .setCooldownSeconds((double)1.5F)
                 .build();

@@ -8,16 +8,17 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
-import net.acetheeldritchking.cataclysm_spellbooks.spells.ice.AbstractMaledictusSpell;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
+import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.Registries.ESItemRegistry;
 import net.hazen.elemental_synergies.Registries.ESSounds;
 import net.hazen.hazennstuff.Compat.ArsNoveauCompat;
-import net.hazen.hazennstuff.Compat.MFTECompat;
 import net.hazen.hazennstuff.Compat.MalumCompat;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableGeckolibHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -31,6 +32,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
@@ -47,7 +49,13 @@ import java.util.List;
 
 public class MaledictusArmorItem extends ImbuableGeckolibHnSArmorItem implements IDisableJacket, IDisableHat, KeybindUsingArmor {
     public MaledictusArmorItem(Type type, Properties settings) {
-        super(ESArmorMaterials.MALEDICTUS, type, settings, paragonTier(
+        super(ESArmorMaterials.MALEDICTUS, type, settings
+                        .stacksTo(1)
+                        .rarity(HLRarities.ICE_RARITY.getValue())
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                        .fireResistant()
+                ,
+                paragonTier(
                 AttributeRegistry.ICE_SPELL_POWER
                 //MFTEAttributeRegistries.SPIRIT_SPELL_POWER
         ));
@@ -58,8 +66,7 @@ public class MaledictusArmorItem extends ImbuableGeckolibHnSArmorItem implements
     public List<ItemAttributeModifiers.Entry> createExtraAttributes() {
         var group = EquipmentSlotGroup.bySlot(getEquipmentSlot());
         ItemAttributeModifiers.Builder attributes = ItemAttributeModifiers.builder();
-        MalumCompat.addArcaneResonance(attributes, group);
-        MFTECompat.addSpiritSpellPower(attributes, group);
+        MalumCompat.addArcaneResonance(attributes, group); 
         ArsNoveauCompat.addManaRegen(attributes, group);
         ArsNoveauCompat.addMaxMana(attributes, group);
         return attributes.build().modifiers();

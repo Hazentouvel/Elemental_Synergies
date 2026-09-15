@@ -69,11 +69,15 @@ public class ESTags {
 
     public static class Spells {
 
-        public static final TagKey<AbstractSpell> BRIMSTONE_SPELLS =
-                TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "brimstone_spells"));
+        public static final TagKey<AbstractSpell> IGNIS_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "ignis_spells"));
+        public static final TagKey<AbstractSpell> MALEDICTUS_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "maledictus_spells"));
+        public static final TagKey<AbstractSpell> SCYLLA_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "scylla_spells"));
 
-        public static final TagKey<AbstractSpell> PROFANE_SPELLS =
-                TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "profane_spells"));
+
+        public static final TagKey<AbstractSpell> BRIMSTONE_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "brimstone_spells"));
+        public static final TagKey<AbstractSpell> PROFANE_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "profane_spells"));
+        public static final TagKey<AbstractSpell> PLASMA_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "plasma_spells"));
+        public static final TagKey<AbstractSpell> HYDRO_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "hydro_spells"));
     }
 
     private static TagKey<Block> createTag (String name) {

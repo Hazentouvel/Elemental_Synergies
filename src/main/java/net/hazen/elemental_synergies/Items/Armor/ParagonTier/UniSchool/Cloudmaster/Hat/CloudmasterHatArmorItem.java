@@ -4,6 +4,7 @@ import com.snackpirate.aeromancy.spells.AASpells;
 import io.redspace.ironsspellbooks.entity.armor.GenericCustomArmorRenderer;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
+import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.Items.Armor.ParagonTier.UniSchool.Cloudmaster.CloudmasterArmorItem;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableGeckolibHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
@@ -25,9 +26,13 @@ import java.util.List;
 public class CloudmasterHatArmorItem extends ImbuableGeckolibHnSArmorItem implements IDisableJacket {
     public CloudmasterHatArmorItem(Type type, Properties settings) {
         // Add in your armor tier + additional attributes for your item
-        super(ESArmorMaterials.AEROMANCY_MATERIAL, type, settings, pureTier(
-                AASpells.Attributes.WIND_SPELL_POWER
-        ));
+        super(ESArmorMaterials.AEROMANCY_MATERIAL, type, settings
+                        .stacksTo(1)
+                        .rarity(ESRarities.AEROMANCY_RARITY.getValue())
+                ,
+                pureTier(
+                AASpells.Attributes.WIND_SPELL_POWER)
+        );
     }
 
     @Override

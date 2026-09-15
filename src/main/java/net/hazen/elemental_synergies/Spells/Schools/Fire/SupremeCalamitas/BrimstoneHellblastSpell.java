@@ -9,7 +9,7 @@ import io.redspace.ironsspellbooks.api.spells.CastType;
 import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
-import net.hazen.elemental_synergies.ESUtilities.SubSchools.ESSubSchoolRegistry;
+
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimstoneHellblast.BrimstoneHellblast;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.CalamitasSpells;
@@ -55,7 +55,7 @@ public class BrimstoneHellblastSpell extends CalamitasSpells {
 
     private final DefaultConfig defaultConfig = new DefaultConfig()
             .setMinRarity(SpellRarity.EPIC)
-            .setSchoolResource(ESSubSchoolRegistry.BRIMSTONE_RESOURCE)
+            .setSchoolResource(SchoolRegistry.FIRE_RESOURCE)
             .setMaxLevel(5)
             .setCooldownSeconds(25)
             .build();

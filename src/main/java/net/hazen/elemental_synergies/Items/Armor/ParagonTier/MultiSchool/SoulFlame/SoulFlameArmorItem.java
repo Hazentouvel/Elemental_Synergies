@@ -4,16 +4,18 @@ import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import net.acetheeldritchking.discerning_the_eldritch.registries.DTEDataComponentRegistry;
+import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.Items.Armor.AscensionTier.Providence.ProvidenceArmorItem;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.ProfaneSpells;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.SoulFlameSpells;
 import net.hazen.hazennstuff.Compat.ArsNoveauCompat;
-import net.hazen.hazennstuff.Compat.MFTECompat;
 import net.hazen.hazennstuff.Compat.MalumCompat;
 import net.hazen.hazennstuff.HnSUtilities.Armor.HnSArmorMaterials;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -25,6 +27,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -36,21 +39,21 @@ import java.util.List;
 public class SoulFlameArmorItem extends ImbuableHnSArmorItem implements IDisableHat {
 
     public SoulFlameArmorItem(Type type, Properties settings) {
-//        super(HnSArmorMaterials.SOUL_FLAME_MATERIAL, type, settings, pureTierMulti(
-//                AttributeRegistry.FIRE_SPELL_POWER,
-//                MFTEAttributeRegistries.SPIRIT_SPELL_POWER
-//        ));
 
-        super(HnSArmorMaterials.SOUL_FLAME_MATERIAL, type, settings, pureTier(
-                AttributeRegistry.FIRE_SPELL_POWER
-        ));
+        super(HnSArmorMaterials.SOUL_FLAME_MATERIAL, type, settings
+                        .stacksTo(1)
+                        .rarity(ESRarities.SPIRIT_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                ,
+                pureTier(AttributeRegistry.FIRE_SPELL_POWER)
+        );
     }
 
     public List<ItemAttributeModifiers.Entry> createExtraAttributes() {
         var group = EquipmentSlotGroup.bySlot(getEquipmentSlot());
         ItemAttributeModifiers.Builder attributes = ItemAttributeModifiers.builder();
         MalumCompat.addArcaneResonance(attributes, group);
-        MFTECompat.addSpiritSpellPowerPure(attributes, group);
         ArsNoveauCompat.addManaRegen(attributes, group);
         ArsNoveauCompat.addMaxMana(attributes, group);
         return attributes.build().modifiers();

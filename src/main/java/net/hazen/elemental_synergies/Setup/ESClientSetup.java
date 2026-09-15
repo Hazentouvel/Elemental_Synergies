@@ -2,7 +2,6 @@ package net.hazen.elemental_synergies.Setup;
 
 import net.hazen.elemental_synergies.ESUtilities.Tooltips.ESSpellTooltip;
 import net.hazen.elemental_synergies.Entities.Mobs.Wizards.CloudmasterSageRenderer;
-import net.hazen.elemental_synergies.Entities.Spells.Fire.SoulFlame.SoulflameBolt.SoulflameBoltRenderer;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimflameBolt.BrimflameBoltRenderer;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimstoneHellblast.BrimstoneHellblastRenderer;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.Providence.HolyBlast.HolyBlastRenderer;
@@ -34,9 +33,6 @@ public class ESClientSetup {
         *** Spells
          */
 
-
-        //Soulflame
-        event.registerEntityRenderer(ESEntityRegistry.SOULFLAME_BOLT.get(), SoulflameBoltRenderer::new);
 
 
         //Supreme Calamitas

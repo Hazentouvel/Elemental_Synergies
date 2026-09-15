@@ -1,10 +1,11 @@
 package net.hazen.elemental_synergies.Items.Weapons.Ascended.Catastrophe;
 
 import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+
 import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.ESUtilities.Items.ESExtendedWeaponsTiers;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.item.Item;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -19,8 +20,9 @@ public class Catastrophe extends ExtendedSwordItem implements GeoItem {
     public Catastrophe() {
         super(
                 ESExtendedWeaponsTiers.CATASTROPHE,
-                ItemPropertiesHelper
-                        .equipment(1)
+                new Item
+                        .Properties()
+                        .stacksTo(1)
                         .fireResistant()
                         .rarity(ESRarities.OCCULT_RARITY.getValue())
                         .attributes(ExtendedSwordItem.createAttributes(ESExtendedWeaponsTiers.CATASTROPHE)

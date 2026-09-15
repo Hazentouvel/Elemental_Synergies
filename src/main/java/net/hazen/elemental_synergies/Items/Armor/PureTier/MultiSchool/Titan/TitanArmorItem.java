@@ -9,6 +9,8 @@ import net.hazen.hazennstuff.HnSUtilities.Animations.HnSDispatcher;
 import net.hazen.hazennstuff.HnSUtilities.Armor.HnSArmorMaterials;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -17,6 +19,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -25,10 +28,13 @@ public class TitanArmorItem extends ImbuableHnSArmorItem implements IDisableJack
     // This is your class where you will setup the AzCommands/Animations you wish to play
 
     public TitanArmorItem(ArmorItem.Type type, Item.Properties settings) {
-        super(HnSArmorMaterials.PURE_ARMOR_TIER_MATERIAL, type, settings, pureTierDual(
-                AttributeRegistry.FIRE_SPELL_POWER,
-                GGAttributes.GEO_SPELL_POWER
-        ));
+        super(HnSArmorMaterials.PURE_ARMOR_TIER_MATERIAL, type, settings
+                        .stacksTo(1)
+                        .rarity(HLRarities.FIRE_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                , pureTierDual(AttributeRegistry.FIRE_SPELL_POWER, GGAttributes.GEO_SPELL_POWER)
+        );
     }
 
     public List<ItemAttributeModifiers.Entry> createExtraAttributes() {

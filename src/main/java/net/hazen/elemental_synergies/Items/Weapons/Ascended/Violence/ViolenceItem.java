@@ -2,7 +2,7 @@ package net.hazen.elemental_synergies.Items.Weapons.Ascended.Violence;
 
 import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+
 import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.ESUtilities.Items.ESExtendedWeaponsTiers;
 import net.hazen.elemental_synergies.Entities.Weapons.Violence.Violence;
@@ -46,8 +46,10 @@ public class ViolenceItem extends ExtendedSwordItem implements GeoItem {
 
     public ViolenceItem() {
         super(
-                HnSExtendedWeaponsTiers.NIGHTS_EDGE,
-                ItemPropertiesHelper.equipment(1)
+                ESExtendedWeaponsTiers.VIOLENCE,
+                new Item
+                        .Properties()
+                        .stacksTo(1)
                         .fireResistant()
                         .rarity((Rarity) ESRarities.OCCULT_RARITY.getValue())
                         .attributes(

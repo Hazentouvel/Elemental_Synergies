@@ -2,7 +2,6 @@ package net.hazen.elemental_synergies.Items.Weapons.Fusions;
 
 import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.entity.spells.thrown_spear.ThrownSpear;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
 import net.hazen.elemental_synergies.ESUtilities.Items.ESExtendedWeaponsTiers;
 import net.hazen.hazennstuff.HnSUtilities.Item.HnSExtendedWeaponsTiers;
 import net.hazen.hazentouvelib.Rarities.HLRarities;
@@ -39,8 +38,10 @@ public class StormseekerItem extends ExtendedSwordItem implements GeoItem {
 
     public StormseekerItem() {
         super(
-                HnSExtendedWeaponsTiers.NIGHTS_EDGE,
-                ItemPropertiesHelper.equipment(1)
+                ESExtendedWeaponsTiers.STORMSEEKER,
+                new Item
+                        .Properties()
+                        .stacksTo(1)
                         .fireResistant()
                         .rarity((Rarity) HLRarities.LIGHTNING_RARITY.getValue())
                         .attributes(

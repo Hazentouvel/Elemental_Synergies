@@ -14,6 +14,12 @@ public class ESRarities {
             (UnaryOperator<Style>) ((style) -> style.withColor(10729215))
     );
 
+    public static final EnumProxy<Rarity> TECHNOMANCY_RARITY = new EnumProxy<>(Rarity.class,
+            -1,
+            "elemental_synergies:technomancy",
+            (UnaryOperator<Style>) ((style) -> style.withColor(10729215))
+    );
+
     public static final EnumProxy<Rarity> GEOMANCY_RARITY = new EnumProxy<>(Rarity.class,
             -1,
             "elemental_synergies:geomancy",
@@ -38,9 +44,9 @@ public class ESRarities {
             (UnaryOperator<Style>) ((style) -> style.withColor(8850226))
     );
 
-    public static final EnumProxy<Rarity> AQUA_RARITY = new EnumProxy<>(Rarity.class,
+    public static final EnumProxy<Rarity> SPIRIT_RARITY = new EnumProxy<>(Rarity.class,
             -1,
-            "elemental_synergies:aqua",
+            "elemental_synergies:spirit",
             (UnaryOperator<Style>) ((style) -> style.withColor(0xa3b6ff))
     );
 

@@ -4,7 +4,7 @@ import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 import io.redspace.ironsspellbooks.api.item.weapons.MagicSwordItem;
 import io.redspace.ironsspellbooks.api.registry.SpellDataRegistryHolder;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.util.ItemPropertiesHelper;
+
 import net.ender.ess_requiem.registries.GGSpellRegistry;
 import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.ESUtilities.Items.ESExtendedWeaponsTiers;
@@ -17,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
@@ -37,7 +38,11 @@ public class Excelsior extends MagicSwordItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public Excelsior() {
-        super(HnSExtendedWeaponsTiers.NIGHTS_EDGE, ItemPropertiesHelper.equipment(1)
+        super(
+                ESExtendedWeaponsTiers.EXCELSIOR,
+                new Item
+                        .Properties()
+                        .stacksTo(1)
                         .fireResistant()
                         .rarity((Rarity)ESRarities.SPELLBLADE_RARITY.getValue())
                         .attributes(ExtendedSwordItem

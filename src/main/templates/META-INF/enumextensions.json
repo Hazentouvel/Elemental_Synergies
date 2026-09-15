@@ -2,11 +2,11 @@
   "entries": [
     {
       "enum": "net/minecraft/world/item/Rarity",
-      "name": "ELEMENTAL_SYNERGIES_RARITY_AQUA",
+      "name": "ELEMENTAL_SYNERGIES_RARITY_SPIRIT",
       "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
       "parameters": {
         "class": "net/hazen/elemental_synergies/ESUtilities/ESRarities",
-        "field": "AQUA_RARITY"
+        "field": "SPIRIT_RARITY"
       }
     },
     {
@@ -61,6 +61,15 @@
       "parameters": {
         "class": "net/hazen/elemental_synergies/ESUtilities/ESRarities",
         "field": "AEROMANCY_RARITY"
+      }
+    },
+    {
+      "enum": "net/minecraft/world/item/Rarity",
+      "name": "ELEMENTAL_SYNERGIES_RARITY_TECHNOMANCY",
+      "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+      "parameters": {
+        "class": "net/hazen/elemental_synergies/ESUtilities/ESRarities",
+        "field": "TECHNOMANCY_RARITY"
       }
     }
   ]

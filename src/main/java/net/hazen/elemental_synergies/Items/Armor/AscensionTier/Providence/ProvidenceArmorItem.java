@@ -17,10 +17,12 @@ import net.hazen.hazennstuff.Item.Armor.Dedicated.ArbitriumRobes.AzureLib.Arbitr
 import net.hazen.hazennstuff.Registries.HnSEffects;
 import net.hazen.hazentouvelib.Items.Armor.HLKeybindArmor;
 import net.hazen.hazentouvelib.Items.Armor.HLMessageArmorKey;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.hazen.hazentouvelib.Registries.HLAttributeRegistry;
 import net.hazen.hazentouvelib.Registries.HLKeybinds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -37,6 +39,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,7 +50,13 @@ import java.util.List;
 
 public class ProvidenceArmorItem extends ImbuableHnSArmorItem implements HLKeybindArmor {
     public ProvidenceArmorItem(Type type, Properties settings) {
-        super(ESArmorMaterials.PROVIDENCE_MATERIAL, type, settings,
+        super(ESArmorMaterials.PROVIDENCE_MATERIAL, type,
+                settings
+                        .stacksTo(1)
+                        .rarity(HLRarities.HOLY_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                ,
                 new AttributeContainer[]{
                         new AttributeContainer(AttributeRegistry.MAX_MANA, (double)500.0F, AttributeModifier.Operation.ADD_VALUE),
                         new AttributeContainer(AttributeRegistry.FIRE_SPELL_POWER, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE),

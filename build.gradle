@@ -138,16 +138,17 @@ dependencies {
      */
 
     //Hazen 'n Stuff
-    implementation "curse.maven:hazennstuff-1231627:8051219"
+    implementation "curse.maven:hazennstuff-1231627:8277644"
     //HazentouveLib
-    implementation "curse.maven:hazentouvelib-1528722:8083746"
+    implementation "curse.maven:hazentouvelib-1528722:8275040"
 
     //Iron's Spells 'n Spellbooks
-    implementation "curse.maven:irons_spells_n_spellbooks-855414:7907341"
-    implementation "curse.maven:irons_lib-1492763:7907336"
-    implementation "curse.maven:geckolib-388172:7707149"
+    implementation "curse.maven:irons_spells_n_spellbooks-855414:8237097"
+    implementation "curse.maven:iron_lib-1492763:8207094"
+    implementation "curse.maven:geckolib-388172:6304958"
     implementation "curse.maven:player_animator-658587:6024462"
     implementation "curse.maven:curios-309927:6342656"
+    implementation "curse.maven:caelus-308989:5694215"
     //Apothic Attributes
     implementation "curse.maven:apothic-attributes-898963:6302334"
     implementation "curse.maven:placebo-283644:6337156"
@@ -167,12 +168,12 @@ dependencies {
      */
 
     //Cataclysm Spellbooks
-    implementation "curse.maven:cataclysm_spellbooks-1099461:7703231"
+    implementation "curse.maven:cataclysm_spellbooks-1099461:8847070"
     implementation "curse.maven:l_enders_cataclysm-551586:7908490"
     implementation "curse.maven:lionfish-1001614:6168249"
 
     //SnackPirate's Aeromancy Additions
-    implementation "curse.maven:snackpirates_aeromancy_additions-1160104:7263416"
+    implementation "curse.maven:snackpirates_aeromancy_additions-1160104:8251034"
     implementation "curse.maven:expandability-465066:5428824"
 
     //Magic From The East
@@ -242,7 +243,7 @@ dependencies {
     compileOnly "curse.maven:lodestone-616457:7264731"
 
     // Iron's Gems 'n Jewelry
-    localRuntime "curse.maven:irons_gems_n_jewelry-1101111:7358426"
+    localRuntime "curse.maven:irons_gems_n_jewelry-1101111:8237157"
     localRuntime "curse.maven:atlas_api-1145462:6880789"
 }
 

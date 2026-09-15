@@ -2,7 +2,6 @@ package net.hazen.elemental_synergies.Registries;
 
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Entities.Mobs.Wizards.CloudmasterSageEntity;
-import net.hazen.elemental_synergies.Entities.Spells.Fire.SoulFlame.SoulflameBolt.SoulflameBolt;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimflameBolt.BrimflameBolt;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimstoneHellblast.BrimstoneHellblast;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.Providence.HolyBlast.HolyBlast;
@@ -58,13 +57,6 @@ public class ESEntityRegistry {
                     .sized(.5f, .5f)
                     .clientTrackingRange(64)
                     .build(ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "brimflame_bolt").toString()));
-
-    // Soulflame Bolt
-    public static final DeferredHolder<EntityType<?>, EntityType<SoulflameBolt>> SOULFLAME_BOLT =
-            ENTITIES.register("soulflame_bolt", () -> EntityType.Builder.<SoulflameBolt>of(SoulflameBolt::new, MobCategory.MISC)
-                    .sized(.5f, .5f)
-                    .clientTrackingRange(64)
-                    .build(ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "soulflame_bolt").toString()));
 
 
     // Elemental Spear

@@ -1,22 +1,20 @@
 package net.hazen.elemental_synergies.Items.Armor.ParagonTier.Boss.Scylla;
 
-import com.github.L_Ender.cataclysm.init.ModKeybind;
 import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
-import net.acetheeldritchking.cataclysm_spellbooks.registries.CSAttributeRegistry;
-import net.acetheeldritchking.cataclysm_spellbooks.spells.ice.AbstractMaledictusSpell;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
-import net.hazen.elemental_synergies.Items.Armor.ParagonTier.Boss.Maledictus.MaledictusArmorItem;
 import net.hazen.hazennstuff.Compat.ArsNoveauCompat;
 import net.hazen.hazennstuff.Compat.MalumCompat;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableGeckolibHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
 import net.hazen.hazennstuff.Spells.AbstractSpells.HydroSpells;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -30,6 +28,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -44,10 +43,14 @@ import java.util.List;
 
 public class ScyllaArmorItem extends ImbuableGeckolibHnSArmorItem implements IDisableJacket, IDisableHat {
     public ScyllaArmorItem(Type type, Properties settings) {
-        super(ESArmorMaterials.SCYLLA, type, settings, paragonTierDual(
-                AttributeRegistry.LIGHTNING_SPELL_POWER,
-                ASAttributeRegistry.HYDRO_MAGIC_POWER
-        ));
+        super(ESArmorMaterials.SCYLLA, type, settings
+                        .stacksTo(1)
+                        .rarity(HLRarities.HYDRO_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                ,
+                paragonTierDual(AttributeRegistry.LIGHTNING_SPELL_POWER, ASAttributeRegistry.HYDRO_MAGIC_POWER)
+        );
     }
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 

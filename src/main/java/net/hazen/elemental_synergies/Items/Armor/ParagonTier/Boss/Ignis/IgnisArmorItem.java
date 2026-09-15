@@ -7,7 +7,6 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import it.crystalnest.prometheus.api.FireManager;
-import net.acetheeldritchking.cataclysm_spellbooks.spells.fire.AbstractIgnisSpell;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
 import net.hazen.elemental_synergies.Particle.SoulFlameExplosionParticlesPacket;
 import net.hazen.elemental_synergies.Registries.ESEffectRegistry;
@@ -18,9 +17,11 @@ import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableGeckolibHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
 import net.hazen.hazentouvelib.Items.Armor.HLKeybindArmor;
 import net.hazen.hazentouvelib.Items.Armor.HLMessageArmorKey;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.hazen.hazentouvelib.Registries.HLKeybinds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -50,9 +52,14 @@ import java.util.List;
 
 public class IgnisArmorItem extends ImbuableGeckolibHnSArmorItem implements IDisableJacket, IDisableHat, HLKeybindArmor {
     public IgnisArmorItem(Type type, Properties settings) {
-        super(ESArmorMaterials.IGNIS, type, settings, paragonTier(
-                AttributeRegistry.FIRE_SPELL_POWER
-        ));
+        super(ESArmorMaterials.IGNIS, type, settings
+                        .stacksTo(1)
+                        .rarity(HLRarities.FIRE_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                ,
+                paragonTier(AttributeRegistry.FIRE_SPELL_POWER)
+        );
     }
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 

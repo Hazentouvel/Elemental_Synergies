@@ -2,17 +2,21 @@ package net.hazen.elemental_synergies.Items.Armor.PureTier.UniSchool.ExoMech;
 
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
+import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.hazennstuff.Compat.ArsNoveauCompat;
 import net.hazen.hazennstuff.Compat.MalumCompat;
 import net.hazen.hazennstuff.HnSUtilities.Armor.HnSArmorMaterials;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableHnSArmorItem;
 import net.hazen.hazennstuff.Registries.HnSEffects;
+import net.hazen.hazentouvelib.Rarities.HLRarities;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.item.component.Unbreakable;
 import net.minecraft.world.level.Level;
 
 import java.util.List;
@@ -21,9 +25,14 @@ public class ExoMechArmorItem extends ImbuableHnSArmorItem implements IDisableJa
     // This is your class where you will setup the AzCommands/Animations you wish to play
 
     public ExoMechArmorItem(Type type, Properties settings) {
-        super(HnSArmorMaterials.PURE_ARMOR_TIER_MATERIAL, type, settings, pureTier(
-                ASAttributeRegistry.TECHNOMANCY_MAGIC_POWER
-        ));
+        super(HnSArmorMaterials.PURE_ARMOR_TIER_MATERIAL, type, settings
+                        .stacksTo(1)
+                        .rarity(ESRarities.TECHNOMANCY_RARITY.getValue())
+                        .fireResistant()
+                        .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+                ,
+                pureTier(ASAttributeRegistry.TECHNOMANCY_MAGIC_POWER)
+        );
     }
 
     public List<ItemAttributeModifiers.Entry> createExtraAttributes() {

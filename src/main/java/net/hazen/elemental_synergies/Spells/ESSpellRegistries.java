@@ -3,7 +3,6 @@ package net.hazen.elemental_synergies.Spells;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Spells.Schools.Holy.Providence.HolyBlastSpell;
-import net.hazen.elemental_synergies.Spells.Schools.Fire.SoulFire.SoulflameBoltSpell;
 import net.hazen.elemental_synergies.Spells.Schools.Fire.SupremeCalamitas.BrimflameBoltSpell;
 import net.hazen.elemental_synergies.Spells.Schools.Fire.SupremeCalamitas.BrimstoneHellblastSpell;
 import net.hazen.elemental_synergies.Spells.Schools.Hydro.Scylla.SpearsOfAcropolisSpell;
@@ -25,10 +24,6 @@ public class ESSpellRegistries {
     /*
     *** Fire
      */
-
-
-    //Soulflame Bolt
-    public static final Supplier<AbstractSpell> SOULFLAME_BOLT = registerSpell(new SoulflameBoltSpell());
 
     //Brimstone Hellblast
     public static final Supplier<AbstractSpell> BRIMSTONE_HELLBLAST = registerSpell(new BrimstoneHellblastSpell());

@@ -12,7 +12,7 @@ import java.util.Map;
 
 public final class ScrollTextureRegistry {
 
-    private static final Map<AbstractSpell, ResourceLocation> SPELL_MODELS =
+    private static final Map<ResourceLocation, ResourceLocation> SPELL_MODELS =
             new LinkedHashMap<>();
 
     private ScrollTextureRegistry() {
@@ -25,15 +25,15 @@ public final class ScrollTextureRegistry {
         /*
         *** Brimstone
          */
-        registerSpell(ESSpellRegistries.BRIMSTONE_HELLBLAST.get(), "item/brimstone_");
-        registerSpell(ESSpellRegistries.BRIMFLAME_BOLT.get(), "item/scroll_plague");
+        registerSpell(ESSpellRegistries.BRIMSTONE_HELLBLAST.get(), "item/scroll_brimstone");
+        registerSpell(ESSpellRegistries.BRIMFLAME_BOLT.get(), "item/scroll_brimstone");
 
         /*
         *** Profane
          */
 
-        registerSpell(ESSpellRegistries.HOLY_BLAST.get(), "item/brimstone_");
-        registerSpell(ESSpellRegistries.BRIMFLAME_BOLT.get(), "item/scroll_plague");
+        registerSpell(ESSpellRegistries.HOLY_BLAST.get(), "item/scroll_profane");
+        //registerSpell(ESSpellRegistries.BRIMFLAME_BOLT.get(), "item/scroll_brimstone");
 
         /*
         *** Plasma
@@ -42,14 +42,17 @@ public final class ScrollTextureRegistry {
 
     }
 
-    private static void registerSpell(AbstractSpell spellId, String modelPath) {
-        ResourceLocation modelLocation = ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, modelPath);
+    private static void registerSpell(
+            AbstractSpell spell,
+            String modelPath
+    ) {
+        ResourceLocation spellId = spell.getSpellResource();
 
-        SPELL_MODELS.put(spellId, modelLocation);
-    }
-
-    private static void registerSoulSpell(AbstractSpell spellId, String modelPath) {
-        ResourceLocation modelLocation = ResourceLocation.fromNamespaceAndPath(HazenNStuff.MOD_ID, modelPath);
+        ResourceLocation modelLocation =
+                ResourceLocation.fromNamespaceAndPath(
+                        ElementalSynergies.MOD_ID,
+                        modelPath
+                );
 
         SPELL_MODELS.put(spellId, modelLocation);
     }
@@ -58,7 +61,7 @@ public final class ScrollTextureRegistry {
         return SPELL_MODELS.get(spellId);
     }
 
-    public static Map<AbstractSpell, ResourceLocation> getRegisteredModels() {
+    public static Map<ResourceLocation, ResourceLocation> getRegisteredModels() {
         return Collections.unmodifiableMap(SPELL_MODELS);
     }
 }

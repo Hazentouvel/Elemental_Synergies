@@ -8,6 +8,9 @@ import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import net.acetheeldritchking.cataclysm_spellbooks.spells.fire.*;
+import net.acetheeldritchking.cataclysm_spellbooks.spells.ice.*;
+import net.hazen.elemental_synergies.Datagen.ESTags;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
 import net.hazen.elemental_synergies.ESUtilities.ESRarities;
 import net.hazen.elemental_synergies.Registries.ESItemRegistry;
@@ -208,7 +211,11 @@ public class MaledictusArmorItem extends ImbuableGeckolibHnSArmorItem implements
             LivingEntity caster = event.getEntity();
             if (caster == null) return;
 
-            if (!(event.getSpell() instanceof AbstractMaledictusSpell)) return;
+            if (!(event.getSpell() instanceof MalevolentBattlefieldSpell)) return;
+            if (!(event.getSpell() instanceof ForgoneRageSpell)) return;
+            if (!(event.getSpell() instanceof ConjureThrallsSpell)) return;
+            if (!(event.getSpell() instanceof CursedRushSpell)) return;
+            if (!(event.getSpell() instanceof PhantasmalBladeSpell)) return;
 
             boolean fullSet = caster.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof MaledictusArmorItem &&
                     caster.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof MaledictusArmorItem &&

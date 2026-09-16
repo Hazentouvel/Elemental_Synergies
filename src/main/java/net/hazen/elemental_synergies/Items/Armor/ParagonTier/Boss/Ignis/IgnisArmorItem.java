@@ -4,13 +4,17 @@ import com.github.L_Ender.cataclysm.init.ModEffect;
 import com.github.L_Ender.cataclysm.init.ModSounds;
 import io.redspace.ironsspellbooks.api.events.ModifySpellLevelEvent;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.item.armor.IDisableHat;
 import io.redspace.ironsspellbooks.item.armor.IDisableJacket;
 import it.crystalnest.prometheus.api.FireManager;
+import net.acetheeldritchking.cataclysm_spellbooks.spells.fire.*;
+import net.hazen.elemental_synergies.Datagen.ESTags;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
 import net.hazen.elemental_synergies.Particle.SoulFlameExplosionParticlesPacket;
 import net.hazen.elemental_synergies.Registries.ESEffectRegistry;
 import net.hazen.elemental_synergies.Registries.ESItemRegistry;
+import net.hazen.elemental_synergies.Spells.AbstractSpells.SoulFlameSpells;
 import net.hazen.hazennstuff.Compat.ArsNoveauCompat;
 import net.hazen.hazennstuff.Compat.MalumCompat;
 import net.hazen.hazennstuff.HnSUtilities.Armor.ImbuableGeckolibHnSArmorItem;
@@ -185,7 +189,14 @@ public class IgnisArmorItem extends ImbuableGeckolibHnSArmorItem implements IDis
             LivingEntity caster = event.getEntity();
             if (caster == null) return;
 
-            if (!(event.getSpell() instanceof AbstractIgnisSpell)) return;
+            if (!(event.getSpell() instanceof IncinerationSpell)) return;
+            if (!(event.getSpell() instanceof InfernalStrikeSpell)) return;
+            if (!(event.getSpell() instanceof HellishBladeSpell)) return;
+            if (!(event.getSpell() instanceof AbyssFireballSpell)) return;
+            if (!(event.getSpell() instanceof BonePierceSpell)) return;
+            if (!(event.getSpell() instanceof BoneStormSpell)) return;
+            if (!(event.getSpell() instanceof ConjureIgnitedReinforcement)) return;
+            if (!(event.getSpell() instanceof AshenBreathSpell)) return;
 
             boolean fullSet = caster.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof IgnisArmorItem &&
                     caster.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof IgnisArmorItem &&

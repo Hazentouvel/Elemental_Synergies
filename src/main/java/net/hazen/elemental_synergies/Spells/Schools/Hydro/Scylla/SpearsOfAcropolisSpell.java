@@ -34,7 +34,6 @@ public class SpearsOfAcropolisSpell extends AbstractTaggedSpell {
 
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         ArrayList<MutableComponent> li = new ArrayList<>(super.getUniqueInfo(spellLevel, caster));
-        li.addFirst(Component.literal("⦙ - Hazen 'n Stuff - ⦙").withStyle(ChatFormatting.GOLD).withStyle(ChatFormatting.BOLD));
         li.add(Component.translatable("ui.irons_spellbooks.damage", new Object[]{Utils.stringTruncation((double)this.getDamage(spellLevel, caster), 2)}));
         return li;
     }

@@ -13,6 +13,7 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.capabilities.magic.RecastInstance;
 import io.redspace.ironsspellbooks.registries.SoundRegistry;
 
+import net.hazen.elemental_synergies.ESUtilities.ESSpellDamageSource;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.Providence.HolyBlast.HolyBlast;
 import net.hazen.elemental_synergies.Registries.ESSounds;
@@ -22,6 +23,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -40,11 +42,6 @@ public class HolyBlastSpell extends ProvidenceSpells {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         var li = new ArrayList<>(super.getUniqueInfo(spellLevel, caster));
-
-        li.addFirst(Component.literal("\u3999 - Elemental Synergies - \u3999")
-                .withStyle(ChatFormatting.GOLD)
-                .withStyle(ChatFormatting.BOLD)
-        );
 
         li.addAll(List.of(
                 Component.translatable("ui.irons_spellbooks.damage",
@@ -188,6 +185,12 @@ public class HolyBlastSpell extends ProvidenceSpells {
         double firePower = caster.getAttributeValue(AttributeRegistry.FIRE_SPELL_POWER);
         double holyPower = caster.getAttributeValue(AttributeRegistry.HOLY_SPELL_POWER);
         return (float)(15 + 7.0 * getSpellPower(spellLevel, caster) * (firePower + (0.75 * holyPower)));
+    }
+
+    public ESSpellDamageSource getDamageSource(@org.jetbrains.annotations.Nullable Entity projectile, Entity attacker) {
+        return ESSpellDamageSource.source(projectile == null ? attacker : projectile, attacker, this)
+                .setHolyFireTicks(60)
+                ;
     }
 
 

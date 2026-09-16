@@ -1,0 +1,95 @@
+package net.hazen.elemental_synergies.Items.Misc.Fire;
+
+import net.hazen.elemental_synergies.Blocks.Fire.Holy.HolyFireBlock;
+import net.hazen.elemental_synergies.Registries.ESBlockRegistry;
+import net.hazen.hazentouvelib.Registries.HLSounds;
+import net.minecraft.ChatFormatting;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.dispenser.BlockSource;
+import net.minecraft.core.dispenser.DispenseItemBehavior;
+import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.FlintAndSteelItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
+
+import java.util.List;
+
+public class HolyLighterItem extends FlintAndSteelItem {
+
+    public static final DispenseItemBehavior DISPENSER_BEHAVIOR = new OptionalDispenseItemBehavior() {
+        protected ItemStack execute(BlockSource pointer, ItemStack stack) {
+            var world = pointer.level();
+            this.setSuccess(true);
+            Direction direction = pointer.state()
+                                         .getValue(DispenserBlock.FACING);
+            BlockPos blockPos = pointer.pos()
+                                       .relative(direction);
+            if (HolyFireBlock.tryPlaceHolyFire(world, blockPos, direction)) {
+                stack.hurtAndBreak(
+                    1, world, null, item -> {
+                    }
+                );
+                this.setSuccess(true);
+            } else {
+                this.setSuccess(false);
+            }
+            return stack;
+        }
+    };
+
+    public HolyLighterItem(Properties settings) {
+        super(settings);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag type) {
+        super.appendHoverText(stack, context, tooltip, type);
+        tooltip.add(Component.translatable("item.hazentouvelib.holy_lighter.description")
+                             .withStyle(ChatFormatting.GOLD));
+    }
+
+    @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        Level world = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockPos blockOnSide = pos.relative(context.getClickedFace());
+
+        if (HolyFireBlock.canBePlacedAt(world, blockOnSide, context.getHorizontalDirection())) {
+            world.playSound(
+                player, blockOnSide, HLSounds.SOUL_FIRE_IGNITE.get(), SoundSource.BLOCKS, 1.0F,
+                world.getRandom()
+                     .nextFloat() * 0.4F + 0.8F
+            );
+            BlockState primordialFireState
+                = ((HolyFireBlock) ESBlockRegistry.HOLY_FIRE.get()).getStateForPosition(world, blockOnSide);
+            world.setBlock(blockOnSide, primordialFireState, 11);
+            world.gameEvent(player, GameEvent.BLOCK_PLACE, pos);
+
+            ItemStack stack = context.getItemInHand();
+            if (player instanceof ServerPlayer serverPlayerEntity) {
+                CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayerEntity, blockOnSide, stack);
+                stack.hurtAndBreak(1, serverPlayerEntity, LivingEntity.getSlotForHand(context.getHand()));
+            }
+
+            return InteractionResult.sidedSuccess(world.isClientSide());
+        } else {
+            return InteractionResult.FAIL;
+        }
+
+    }
+
+}

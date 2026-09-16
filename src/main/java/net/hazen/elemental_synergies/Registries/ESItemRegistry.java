@@ -30,12 +30,19 @@ import net.hazen.elemental_synergies.Items.Curios.Charms.RingOfAcropolisCurio;
 import net.hazen.elemental_synergies.Items.Curios.Charms.TheSkywardEmblemCurio;
 import net.hazen.elemental_synergies.Items.Curios.GauntletsOfIgnis.GauntletsOfIgnis;
 import net.hazen.elemental_synergies.Items.Curios.Spellbooks.GrimoireOfCorruption.GrimoireOfCorruptionSpellbook;
+import net.hazen.elemental_synergies.Items.Misc.Fire.BrimstoneIgniterItem;
+import net.hazen.elemental_synergies.Items.Misc.Fire.HolyLighterItem;
 import net.hazen.elemental_synergies.Items.Shields.SupremeShield.SupremeShield;
 import net.hazen.elemental_synergies.Items.Staves.ArcaneMace.ArcaneMaceItem;
 import net.hazen.elemental_synergies.Items.Weapons.Ascended.Catastrophe.Catastrophe;
-import net.hazen.elemental_synergies.Items.Weapons.Ascended.Violence.ViolenceItem;
+import net.hazen.elemental_synergies.Items.Weapons.Ascended.DualEdgedPlasmaSpear.DualEdgedPlasmaSpear;
+import net.hazen.elemental_synergies.Items.Weapons.Ascended.Murasama.Murasama;
+import net.hazen.elemental_synergies.Items.Weapons.Fusions.Carnage.Carnage;
+import net.hazen.elemental_synergies.Items.Weapons.Fusions.Consecrator.Consecrator;
+import net.hazen.elemental_synergies.Items.Weapons.Special.Executioner.Executioner;
+import net.hazen.elemental_synergies.Items.Weapons.Special.Violence.ViolenceItem;
 import net.hazen.elemental_synergies.Items.Weapons.Ascended.Excelsior.Excelsior;
-import net.hazen.elemental_synergies.Items.Weapons.Fusions.StormseekerItem;
+import net.hazen.elemental_synergies.Items.Weapons.Fusions.Stormseeker.StormseekerItem;
 import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ArmorItem;
@@ -120,11 +127,38 @@ public class ESItemRegistry {
 
     );
 
+    /*
+    *** Misc`
+     */
+
+    // Brimstone Igniter
+    public static final DeferredHolder<Item, Item> BRIMSTONE_IGNITER = ITEMS.register("brimstone_igniter",
+            () -> new BrimstoneIgniterItem(new Item.Properties()
+                    .stacksTo(1)
+                    .fireResistant()
+                    .rarity(HLRarities.FIRE_RARITY.getValue())
+                    .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+            )
+    );
+
+    // Holy Lighter
+    public static final DeferredHolder<Item, Item> HOLY_LIGHTER = ITEMS.register("holy_lighter",
+            () -> new HolyLighterItem(new Item.Properties()
+                    .stacksTo(1)
+                    .fireResistant()
+                    .rarity(HLRarities.HOLY_RARITY.getValue())
+                    .component(DataComponents.UNBREAKABLE, new Unbreakable(false))
+            )
+    );
 
 
 
     /*
     *** Weapons
+     */
+
+    /*
+    *** Ascended
      */
 
     // Excelsior
@@ -133,11 +167,36 @@ public class ESItemRegistry {
     // Catastrophe
     public static final DeferredHolder<Item, Item> CATASTROPHE = ITEMS.register("catastrophe", Catastrophe::new);
 
-    // Violence
-    public static final DeferredHolder<Item, Item> VIOLENCE = ITEMS.register("violence", ViolenceItem::new);
+    // Dual Edged Plasma Spear
+    public static final DeferredHolder<Item, Item> DUAL_EDGED_PLASMA_SPEAR = ITEMS.register("dual_edged_plasma_spear", DualEdgedPlasmaSpear::new);
+
+    // Murasama
+    public static final DeferredHolder<Item, Item> MURASAMA = ITEMS.register("murasama", Murasama::new);
+
+    /*
+    *** Fusions
+     */
+
+    // Carnage
+    public static final DeferredHolder<Item, Item> CARNAGE = ITEMS.register("carnage", Carnage::new);
+
+    // Consecrator
+    public static final DeferredHolder<Item, Item> CONSECRATOR = ITEMS.register("consecrator", Consecrator::new);
 
     // Stormseeker
     public static final DeferredHolder<Item, Item> STORMSEEKER = ITEMS.register("stormseeker", StormseekerItem::new);
+
+    /*
+    *** Special
+     */
+
+    // Violence
+    public static final DeferredHolder<Item, Item> VIOLENCE = ITEMS.register("violence", ViolenceItem::new);
+
+    // Executioner
+    public static final DeferredHolder<Item, Item> EXECUTIONER = ITEMS.register("the_executioner", Executioner::new);
+
+
 
 
 

@@ -1,10 +1,8 @@
 package net.hazen.elemental_synergies.Registries;
 
-import net.hazen.elemental_synergies.Blocks.HolyFireBlock;
+import net.hazen.elemental_synergies.Blocks.Fire.Brimstone.BrimstoneFireBlock;
+import net.hazen.elemental_synergies.Blocks.Fire.Holy.HolyFireBlock;
 import net.hazen.elemental_synergies.ElementalSynergies;
-import net.hazen.hazennstuff.Registries.HnSItemRegistry;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -27,15 +25,19 @@ public class ESBlockRegistry {
                                 .lightLevel(state -> 15)
                 ));
 
+        public static final DeferredBlock<Block> BRIMSTONE_FIRE = registerBlock("brimstone_fire",
+                () -> new BrimstoneFireBlock(
+                        BlockBehaviour
+                                .Properties
+                                .ofFullCopy(Blocks.SOUL_FIRE)
+                                .mapColor(MapColor.COLOR_RED)
+                                .lightLevel(state -> 15)
+                ));
+
 
         private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block) {
                 DeferredBlock<T> toReturn = BLOCKS.register(name, block);
-                registerBlockItem(name, toReturn);
                 return toReturn;
-        }
-
-        private static <T extends Block> void registerBlockItem(String name, DeferredBlock<T> block) {
-                HnSItemRegistry.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         }
 
         public static void register(IEventBus eventBus) {

@@ -2,9 +2,12 @@
   "required": true,
   "package": "net.hazen.elemental_synergies.Mixins",
   "refmap": "elemental_synergies.refmap.json",
-  "plugin": "net.hazen.elemental_synergies.Mixins.HLMixinPlugin",
+  "plugin": "net.hazen.elemental_synergies.Mixins.ESMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "Blocks.AbstractFireMixin",
+    "Client.EntityRenderDispatcherMixin",
+    "Client.InGameOverlayRendererMixin",
     "ScrollModel.ScrollModelMixin"
   ],
   "injectors": {

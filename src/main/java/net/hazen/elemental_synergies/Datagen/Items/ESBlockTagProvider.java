@@ -4,7 +4,6 @@ import net.hazen.elemental_synergies.Datagen.ESTags;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -20,8 +19,7 @@ public class ESBlockTagProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
 
-        tag(ESTags.Blocks.HOLY_FIRE_SURVIVES_ON)
-                .add(Blocks.SAND)
+        tag(ESTags.Blocks.HOLY_FIRE_BASE_BLOCK)
         ;
 
 

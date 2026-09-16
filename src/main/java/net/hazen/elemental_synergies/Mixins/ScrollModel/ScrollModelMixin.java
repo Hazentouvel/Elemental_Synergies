@@ -4,7 +4,6 @@ import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.ISpellContainer;
 import io.redspace.ironsspellbooks.render.ScrollModel;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,14 +19,13 @@ import java.util.Optional;
 public abstract class ScrollModelMixin {
 
     @Inject(
-            method = "getModelFromTag",
+            method = "getModelFromStack",
             at = @At("RETURN"),
             cancellable = true,
             remap = false
     )
-    private void roacw$replaceScrollModel(
+    private void es$replaceScrollModel(
             ItemStack stack,
-            CompoundTag tag,
             CallbackInfoReturnable<Optional<ResourceLocation>> cir
     ) {
         if (!ISpellContainer.isSpellContainer(stack)) {

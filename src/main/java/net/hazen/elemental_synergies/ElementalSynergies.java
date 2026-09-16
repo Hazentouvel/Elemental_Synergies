@@ -7,6 +7,7 @@ import mod.azure.azurelib.common.animation.cache.AzIdentityRegistry;
 import mod.azure.azurelib.common.render.armor.AzArmorRendererRegistry;
 import net.acetheeldritchking.aces_spell_utils.entity.render.items.SheathCurioRenderer;
 import net.acetheeldritchking.aces_spell_utils.items.curios.SheathCurioItem;
+import net.hazen.elemental_synergies.Data.ESDataAttachments;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
 import net.hazen.elemental_synergies.ESUtilities.ESEnchantmentEffects;
 
@@ -58,7 +59,7 @@ public class ElementalSynergies {
         ESEntityRegistry.register(modEventBus);
         ESSpellRegistries.register(modEventBus);
         ESArmorMaterials.register(modEventBus);
-        SchoolRegistry.register(modEventBus);
+        ESDataAttachments.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 

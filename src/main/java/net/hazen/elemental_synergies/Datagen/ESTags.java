@@ -49,15 +49,20 @@ public class ESTags {
 
     public static class Blocks {
 
-        public static final TagKey<Block> HOLY_FIRE_SURVIVES_ON = BlockTags
-                .create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "fire/holy_fire_survives_on").toString()));
+        public static final TagKey<Block> HOLY_FIRE_BASE_BLOCK = BlockTags
+                .create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "holy_fire_base_block").toString()));
+
+        public static final TagKey<Block> BRIMSTONE_FIRE_BASE_BLOCK = BlockTags
+                .create(ResourceLocation.parse(ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "brimstone_fire_base_block").toString()));
 
     }
 
     public static class EntityTypes {
 
         public static final TagKey<EntityType<?>> HOLY_FIRE_IMMUNE =
-                TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "fire/abyssal_fire_immune"));
+                TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "holy_fire_immune"));
+        public static final TagKey<EntityType<?>> BRIMSTONE_FIRE_IMMUNE =
+                TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "holy_fire_immune"));
 
 
         public static final TagKey<EntityType<?>> MIDAS_TOUCHED_IMMUNE =
@@ -78,6 +83,12 @@ public class ESTags {
         public static final TagKey<AbstractSpell> PROFANE_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "profane_spells"));
         public static final TagKey<AbstractSpell> PLASMA_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "plasma_spells"));
         public static final TagKey<AbstractSpell> HYDRO_SPELLS = TagKey.create(SpellRegistry.SPELL_REGISTRY_KEY, ResourceLocation.fromNamespaceAndPath(ElementalSynergies.MOD_ID, "hydro_spells"));
+
+        public static boolean isSpellInTag(AbstractSpell spell, TagKey<AbstractSpell> tag) {
+            return SpellRegistry.REGISTRY.getTag(tag)
+                    .map(holderSet -> holderSet.contains(SpellRegistry.REGISTRY.wrapAsHolder(spell)))
+                    .orElse(false);
+        }
     }
 
     private static TagKey<Block> createTag (String name) {

@@ -140,21 +140,21 @@ dependencies {
     //Hazen 'n Stuff
     implementation "curse.maven:hazennstuff-1231627:8277644"
     //HazentouveLib
-    implementation "curse.maven:hazentouvelib-1528722:8275040"
+    implementation "curse.maven:hazentouvelib-1528722:8666581"
 
     //Iron's Spells 'n Spellbooks
     implementation "curse.maven:irons_spells_n_spellbooks-855414:8237097"
     implementation "curse.maven:iron_lib-1492763:8207094"
-    implementation "curse.maven:geckolib-388172:6304958"
+    implementation "curse.maven:geckolib-388172:8350073"
     implementation "curse.maven:player_animator-658587:6024462"
-    implementation "curse.maven:curios-309927:6342656"
+    implementation "curse.maven:curios-309927:6529130"
     implementation "curse.maven:caelus-308989:5694215"
     //Apothic Attributes
     implementation "curse.maven:apothic-attributes-898963:6302334"
     implementation "curse.maven:placebo-283644:6337156"
     compileOnly "curse.maven:apotheosis-${apotheosis_version}"
     //Ace Utils
-    implementation "curse.maven:ace_utils-1299492:7787705"
+    implementation "curse.maven:ace_utils-1299492:8789930"
 
     // Photon
     //implementation "curse.maven:photon-871522:6911487"
@@ -228,7 +228,7 @@ dependencies {
     //localRuntime "curse.maven:fragmentum-1123977:7315935"
 
     //Better Combat
-    localRuntime "curse.maven:better-combat-by-daedelus-639842:7348161"
+    //localRuntime "curse.maven:better-combat-by-daedelus-639842:7348161"
     localRuntime "curse.maven:cloth-config-348521:5623420"
 
     //Ars Nouveau

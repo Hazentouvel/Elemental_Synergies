@@ -145,16 +145,44 @@ public class ESCreativeModeTabs {
                         *** Weapons
                          */
 
-                        //Excelsior
+                        /*
+                        *** Ascended
+                         */
+
+                        // Excelsior
                         output.accept(ESItemRegistry.EXCELSIOR.get());
 
-                        //Catastrophe
+                        // Catastrophe
                         output.accept(ESItemRegistry.CATASTROPHE.get());
 
-                        //Violence
-                        output.accept(ESItemRegistry.VIOLENCE.get());
-                        //Violence
+                        // Murasama
+                        output.accept(ESItemRegistry.MURASAMA.get());
+
+                        // Dual Edged Plasma Spear
+                        output.accept(ESItemRegistry.DUAL_EDGED_PLASMA_SPEAR.get());
+
+                        /*
+                        *** Fusions
+                         */
+
+                        // Carnage
+                        output.accept(ESItemRegistry.CARNAGE.get());
+
+                        // Consecrator
+                        output.accept(ESItemRegistry.CONSECRATOR.get());
+
+                        // Storm Seeker
                         output.accept(ESItemRegistry.STORMSEEKER.get());
+
+                        /*
+                        *** Special
+                         */
+
+                        // Violence
+                        output.accept(ESItemRegistry.VIOLENCE.get());
+
+                        // Executioner
+                        output.accept(ESItemRegistry.EXECUTIONER.get());
 
                         /*
                         *** Shields

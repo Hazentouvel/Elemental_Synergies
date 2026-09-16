@@ -10,6 +10,7 @@ import io.redspace.ironsspellbooks.api.spells.SpellRarity;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 
+import net.hazen.elemental_synergies.ESUtilities.ESSpellDamageSource;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimstoneHellblast.BrimstoneHellblast;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.CalamitasSpells;
@@ -19,9 +20,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,10 +37,6 @@ public class BrimstoneHellblastSpell extends CalamitasSpells {
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         var li = new ArrayList<>(super.getUniqueInfo(spellLevel, caster));
 
-        li.addFirst(Component.literal("\u3999 - Elemental Synergies - \u3999")
-                .withStyle(ChatFormatting.GOLD)
-                .withStyle(ChatFormatting.BOLD)
-        );
 
         li.addAll(List.of(
                 Component.translatable("ui.irons_spellbooks.damage",
@@ -114,6 +113,12 @@ public class BrimstoneHellblastSpell extends CalamitasSpells {
         double occultPower = caster.getAttributeValue(ASAttributeRegistry.RITUAL_MAGIC_POWER);
         return (float)(10 + 5.0 * getSpellPower(spellLevel, caster) * (firePower + bloodPower + occultPower)
         );
+    }
+
+    public ESSpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
+        return ESSpellDamageSource.source(projectile == null ? attacker : projectile, attacker, this)
+                .setBrimstoneFireTicks(60)
+                ;
     }
 
 

@@ -10,7 +10,8 @@ import org.jetbrains.annotations.Nullable;
 public class ESSpellDamageSource extends SpellDamageSource {
 
     AbstractSpell spell;
-    int soulFireTime;
+    int brimstoneFireTime;
+    int holyFireTime;
     int iFrames = -1;
 
     private ESSpellDamageSource(@NotNull Entity directEntity, @NotNull Entity causingEntity, @Nullable Vec3 damageSourcePosition, AbstractSpell spell) {
@@ -22,13 +23,22 @@ public class ESSpellDamageSource extends SpellDamageSource {
         return new ESSpellDamageSource(directEntity, causingEntity, null, spell);
     }
 
-    public ESSpellDamageSource setSoulFireTicks(int soulFireTicks) {
-        this.soulFireTime = soulFireTicks;
+    public ESSpellDamageSource setHolyFireTicks(int holyFireTicks) {
+        this.holyFireTime = holyFireTicks;
         return this;
     }
 
-    public int getSoulFireTime() {
-        return this.soulFireTime;
+    public ESSpellDamageSource setBrimstoneFireTicks(int brimstoneFireTicks) {
+        this.brimstoneFireTime = brimstoneFireTicks;
+        return this;
+    }
+
+    public int getHolyFireTime() {
+        return this.holyFireTime;
+    }
+
+    public int getBrimstoneFireTime() {
+        return this.brimstoneFireTime;
     }
 
     @Override
@@ -38,6 +48,6 @@ public class ESSpellDamageSource extends SpellDamageSource {
 
     @Override
     public boolean hasPostHitEffects() {
-        return this.getSoulFireTime() > 0;
+        return this.getHolyFireTime() > 0 || this.getBrimstoneFireTime() > 0;
     }
 }

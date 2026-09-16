@@ -95,6 +95,13 @@ public class ESItemTagProvider extends ItemTagsProvider {
         tag(ItemTags.SWORDS)
                 .add(
                         ESItemRegistry.ARCANE_MACE.get(),
+                        ESItemRegistry.DUAL_EDGED_PLASMA_SPEAR.get(),
+                        ESItemRegistry.MURASAMA.get(),
+                        ESItemRegistry.CARNAGE.get(),
+                        ESItemRegistry.CONSECRATOR.get(),
+                        ESItemRegistry.STORMSEEKER.get(),
+                        ESItemRegistry.EXECUTIONER.get(),
+                        ESItemRegistry.EXCELSIOR.get(),
                         ESItemRegistry.VIOLENCE.get(),
                         ESItemRegistry.CATASTROPHE.get()
                 )
@@ -115,6 +122,8 @@ public class ESItemTagProvider extends ItemTagsProvider {
         tag(Tags.Items.TOOLS_SPEAR)
                 .add(
                         ESItemRegistry.VIOLENCE.get(),
+                        ESItemRegistry.DUAL_EDGED_PLASMA_SPEAR.get(),
+                        ESItemRegistry.STORMSEEKER.get(),
                         ESItemRegistry.CATASTROPHE.get()
                 )
         ;
@@ -123,7 +132,20 @@ public class ESItemTagProvider extends ItemTagsProvider {
                 .add(
                         ESItemRegistry.ARCANE_MACE.get(),
                         ESItemRegistry.VIOLENCE.get(),
+                        ESItemRegistry.DUAL_EDGED_PLASMA_SPEAR.get(),
+                        ESItemRegistry.MURASAMA.get(),
+                        ESItemRegistry.CARNAGE.get(),
+                        ESItemRegistry.CONSECRATOR.get(),
+                        ESItemRegistry.STORMSEEKER.get(),
+                        ESItemRegistry.EXECUTIONER.get(),
                         ESItemRegistry.CATASTROPHE.get()
+                )
+        ;
+
+        tag(ItemTags.TRIDENT_ENCHANTABLE)
+                .add(
+                        ESItemRegistry.VIOLENCE.get(),
+                        ESItemRegistry.STORMSEEKER.get()
                 )
         ;
 
@@ -342,14 +364,6 @@ public class ESItemTagProvider extends ItemTagsProvider {
 
         ;
 
-        tag(ItemTags.SWORDS)
-                .add(
-                        ESItemRegistry.EXCELSIOR.get(),
-                        ESItemRegistry.VIOLENCE.get(),
-                        ESItemRegistry.CATASTROPHE.get()
-                )
-        ;
-
         tag(ItemTags.PICKAXES)
 
         ;
@@ -367,12 +381,6 @@ public class ESItemTagProvider extends ItemTagsProvider {
         ;
 
         tag(ItemTags.MINING_ENCHANTABLE)
-        ;
-
-        tag(Tags.Items.TOOLS_SPEAR)
-        ;
-
-        tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
         ;
 
         /*

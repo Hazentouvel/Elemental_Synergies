@@ -16,6 +16,7 @@ import java.util.Optional;
 
 import net.acetheeldritchking.aces_spell_utils.registries.ASAttributeRegistry;
 
+import net.hazen.elemental_synergies.ESUtilities.ESSpellDamageSource;
 import net.hazen.elemental_synergies.Entities.Spells.Fire.SupremeCalamitas.BrimflameBolt.BrimflameBolt;
 import net.hazen.elemental_synergies.Registries.ESSounds;
 import net.hazen.elemental_synergies.Spells.AbstractSpells.BrimstoneSpells;
@@ -36,11 +37,6 @@ public class BrimflameBoltSpell extends BrimstoneSpells {
     @Override
     public List<MutableComponent> getUniqueInfo(int spellLevel, LivingEntity caster) {
         var li = new ArrayList<>(super.getUniqueInfo(spellLevel, caster));
-
-        li.addFirst(Component.literal("\u3999 - Elemental Synergies - \u3999")
-                .withStyle(ChatFormatting.GOLD)
-                .withStyle(ChatFormatting.BOLD)
-        );
 
         li.addAll(List.of(
                 Component.translatable("ui.irons_spellbooks.damage",
@@ -90,8 +86,10 @@ public class BrimflameBoltSpell extends BrimstoneSpells {
         super.onCast(world, spellLevel, entity, castSource, playerMagicData);
     }
 
-    public SpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
-        return super.getDamageSource(projectile, attacker).setFireTicks(60);
+    public ESSpellDamageSource getDamageSource(@Nullable Entity projectile, Entity attacker) {
+        return ESSpellDamageSource.source(projectile == null ? attacker : projectile, attacker, this)
+                .setBrimstoneFireTicks(60)
+                ;
     }
 
     public float getDamage(int spellLevel, LivingEntity caster) {

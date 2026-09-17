@@ -50,7 +50,7 @@ public abstract class EntityRenderDispatcherMixin {
         if (entity instanceof LivingEntity livingEntity && HolyFireData.isOnHolyFire(livingEntity)) {
             ci.cancel();
         }
-        if (entity instanceof LivingEntity livingEntity && BrimstoneFireData.isOnBrimstoneFire(livingEntity)) {
+        else if (entity instanceof LivingEntity livingEntity && BrimstoneFireData.isOnBrimstoneFire(livingEntity)) {
             ci.cancel();
         }
     }
@@ -73,10 +73,10 @@ public abstract class EntityRenderDispatcherMixin {
         CallbackInfo ci
     ) {
         if (entity instanceof LivingEntity livingEntity && BrimstoneFireData.isOnBrimstoneFire(livingEntity)) {
-            renderHolyFire(matrices, vertexConsumers, entity);
+            renderBrimstoneFire(matrices, vertexConsumers, entity);
         }
         if (entity instanceof LivingEntity livingEntity && HolyFireData.isOnHolyFire(livingEntity)) {
-            renderBrimstoneFire(matrices, vertexConsumers, entity);
+            renderHolyFire(matrices, vertexConsumers, entity);
         }
     }
 

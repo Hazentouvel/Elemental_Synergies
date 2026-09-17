@@ -34,6 +34,7 @@ public abstract class AbstractFireMixin {
             cir
                 .setReturnValue(((HolyFireBlock) ESBlockRegistry.HOLY_FIRE.get()).getStateForPosition(world, pos));
         }
+
         if (blockstate
             .is(
                 ESTags.Blocks.BRIMSTONE_FIRE_BASE_BLOCK

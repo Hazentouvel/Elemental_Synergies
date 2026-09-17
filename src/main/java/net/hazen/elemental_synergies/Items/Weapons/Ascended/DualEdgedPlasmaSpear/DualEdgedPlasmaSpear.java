@@ -2,11 +2,17 @@ package net.hazen.elemental_synergies.Items.Weapons.Ascended.DualEdgedPlasmaSpea
 
 import io.redspace.ironsspellbooks.api.item.weapons.ExtendedSwordItem;
 
+import io.redspace.ironsspellbooks.api.util.AnimationHolder;
+import io.redspace.ironsspellbooks.render.animation.AnimationHelper;
+import net.hazen.elemental_synergies.ESUtilities.ESSpellAnimations;
 import net.hazen.elemental_synergies.ESUtilities.Items.ESExtendedWeaponsTiers;
 import net.hazen.hazentouvelib.Rarities.HLRarities;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.neoforged.fml.common.EventBusSubscriber;
+import net.minecraft.world.level.Level;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.client.GeoRenderProvider;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -17,6 +23,8 @@ import java.util.function.Consumer;
 
 public class DualEdgedPlasmaSpear extends ExtendedSwordItem implements GeoItem {
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+
+
 
     public DualEdgedPlasmaSpear() {
         super(
@@ -29,6 +37,13 @@ public class DualEdgedPlasmaSpear extends ExtendedSwordItem implements GeoItem {
                         .createAttributes(ESExtendedWeaponsTiers.EXCELSIOR))
         );
     }
+
+    private void playPlayerAnimation(Player player, AnimationHolder animation) {
+        animation.getForPlayer().ifPresent(playerAnimation ->
+                AnimationHelper.animatePlayerStart(player, playerAnimation)
+        );
+    }
+
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {

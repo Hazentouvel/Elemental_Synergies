@@ -6,8 +6,10 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "Blocks.AbstractFireMixin",
+
     "Client.EntityRenderDispatcherMixin",
     "Client.InGameOverlayRendererMixin",
+
     "ScrollModel.ScrollModelMixin"
   ],
   "injectors": {

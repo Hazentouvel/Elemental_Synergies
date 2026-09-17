@@ -1,5 +1,7 @@
 package net.hazen.elemental_synergies.Setup;
 
+import net.hazen.elemental_synergies.Blocks.Fire.Brimstone.BrimstoneFireData;
+import net.hazen.elemental_synergies.Blocks.Fire.Holy.HolyFireData;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Particle.BrimstoneExplosionParticlesPacket;
 import net.hazen.elemental_synergies.Particle.HolyFlameExplosionParticlesPacket;
@@ -23,5 +25,7 @@ public class ESPayloadHandler {
         payloadRegistrar.playToClient(BrimstoneExplosionParticlesPacket.TYPE, BrimstoneExplosionParticlesPacket.STREAM_CODEC, BrimstoneExplosionParticlesPacket::handle);
         payloadRegistrar.playToClient(SoulFlameExplosionParticlesPacket.TYPE, SoulFlameExplosionParticlesPacket.STREAM_CODEC, SoulFlameExplosionParticlesPacket::handle);
 
+        payloadRegistrar.playToClient(HolyFireData.Payload.TYPE, HolyFireData.Payload.CODEC, HolyFireData.Payload::execute);
+        payloadRegistrar.playToClient(BrimstoneFireData.Payload.TYPE, BrimstoneFireData.Payload.CODEC, BrimstoneFireData.Payload::execute);
     }
 }

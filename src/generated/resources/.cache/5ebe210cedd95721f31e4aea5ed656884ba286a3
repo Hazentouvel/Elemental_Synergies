@@ -1,9 +1,9 @@
-// 1.21.1	2026-05-27T19:28:21.8243128	Tags for minecraft:item mod id elemental_synergies
+// 1.21.1	2026-09-16T23:57:00.4516718	Tags for minecraft:item mod id elemental_synergies
 f36afee919fee14cd4284571856af37d05901cca data/c/tags/item/enchantables.json
 1c29b944ac7e630ed59d523c1becb58c61b3d482 data/c/tags/item/ingots.json
 504fa5b820d669497419d94875558553edea790b data/c/tags/item/ores.json
 307e5f34f30142c318b1fce31a974c9c065da0f0 data/c/tags/item/tools/mace.json
-c0f08abdf7ba155710fa1e04e9bfdf45ac5fb964 data/c/tags/item/tools/spear.json
+8ea27f4cb24e6bd603b106200cdd01ec202eef42 data/c/tags/item/tools/spear.json
 35d1ae1bfc3181156fe2e2bf712e99d43e03a0d4 data/elemental_synergies/tags/item/armors/ascension_boots.json
 ed39440b2e442ca7b1bfa14b0d878a4f7521a75d data/elemental_synergies/tags/item/armors/ascension_chestplate.json
 aa47670e6ad2f49714a8687918c57415c02e279a data/elemental_synergies/tags/item/armors/ascension_helmet.json
@@ -35,6 +35,7 @@ e91f57781caec6d22b648f98659111efc1d4f8d8 data/irons_spellbooks/tags/item/upgrade
 f36afee919fee14cd4284571856af37d05901cca data/minecraft/tags/item/enchantable/durability.json
 307e5f34f30142c318b1fce31a974c9c065da0f0 data/minecraft/tags/item/enchantable/mace.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/minecraft/tags/item/enchantable/mining.json
-f36afee919fee14cd4284571856af37d05901cca data/minecraft/tags/item/enchantable/sharp_weapon.json
+b3a2208ba7f5344b35264fe8f4a7ac20d1df1312 data/minecraft/tags/item/enchantable/sharp_weapon.json
+e1134ad87cea4bf616406270aa65cb77b7f3f8ce data/minecraft/tags/item/enchantable/trident.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/minecraft/tags/item/pickaxes.json
-6fe528858c17db19546f4a9339ea48dde31cbb67 data/minecraft/tags/item/swords.json
+c8753d69ef7eee6d537b79883ef96ff26373a5a6 data/minecraft/tags/item/swords.json

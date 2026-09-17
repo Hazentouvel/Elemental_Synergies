@@ -2,6 +2,12 @@
   "values": [
     "elemental_synergies:arcane_mace",
     "elemental_synergies:violence",
+    "elemental_synergies:dual_edged_plasma_spear",
+    "elemental_synergies:murasama",
+    "elemental_synergies:carnage",
+    "elemental_synergies:consecrator",
+    "elemental_synergies:stormseeker",
+    "elemental_synergies:the_executioner",
     "elemental_synergies:catastrophe"
   ]
 }

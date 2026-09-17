@@ -1,6 +1,8 @@
 {
   "values": [
     "elemental_synergies:violence",
+    "elemental_synergies:dual_edged_plasma_spear",
+    "elemental_synergies:stormseeker",
     "elemental_synergies:catastrophe"
   ]
 }

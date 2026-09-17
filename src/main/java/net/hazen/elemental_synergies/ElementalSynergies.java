@@ -11,6 +11,7 @@ import net.hazen.elemental_synergies.Data.ESDataAttachments;
 import net.hazen.elemental_synergies.ESUtilities.Armor.ESArmorMaterials;
 import net.hazen.elemental_synergies.ESUtilities.ESEnchantmentEffects;
 
+import net.hazen.elemental_synergies.Events.ESScrollModelEvents;
 import net.hazen.elemental_synergies.Items.Armor.AscensionTier.Providence.ProvidenceArmorRenderer;
 import net.hazen.elemental_synergies.Items.Armor.PureTier.MultiSchool.Cataclysm.CataclysmArmorRenderer;
 import net.hazen.elemental_synergies.Items.Armor.ParagonTier.MultiSchool.SoulFlame.SoulFlameArmorRenderer;
@@ -49,6 +50,7 @@ public class ElementalSynergies {
         // Register the commonSetup method for modloading
         modEventBus.addListener(this::commonSetup);
 
+        ESScrollModelEvents.register(modEventBus);
         ESEnchantmentEffects.register(modEventBus);
         ESItemRegistry.register(modEventBus);
         ESBlockRegistry.register(modEventBus);

@@ -34,18 +34,18 @@ public class InGameOverlayRendererMixin {
             value = "HEAD"
         )
     )
-    private static void renderHolyFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
-        if (!client.player.isSpectator()) {
-            if (HolyFireData.isOnHolyFire(client.player)) {
-                renderHolyFireOverlay(client, matrices);
-            }
+    private static void renderCustomFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
+        if (client.player == null || client.player.isSpectator()) {
+            return;
         }
-    }
-    private static void renderBrimstoneFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
-        if (!client.player.isSpectator()) {
-            if (BrimstoneFireData.isOnBrimstoneFire(client.player)) {
-                renderBrimstoneFireOverlay(client, matrices);
-            }
+
+        if (HolyFireData.isOnHolyFire(client.player)) {
+            renderHolyFireOverlay(client, matrices);
+            return;
+        }
+
+        if (BrimstoneFireData.isOnBrimstoneFire(client.player)) {
+            renderBrimstoneFireOverlay(client, matrices);
         }
     }
 
@@ -54,142 +54,105 @@ public class InGameOverlayRendererMixin {
             value = "HEAD"
         ), cancellable = true
     )
-    private static void cancelFireOverlayWithBrimstoneFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
-        if (BrimstoneFireData.isOnBrimstoneFire(client.player)) {
-            ci.cancel();
+    private static void cancelFireOverlayWithCustomFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
+        if (client.player == null) {
+            return;
         }
-    }
-    private static void cancelFireOverlayWithHolyFire(Minecraft client, PoseStack matrices, CallbackInfo ci) {
-        if (HolyFireData.isOnHolyFire(client.player)) {
+
+        if (HolyFireData.isOnHolyFire(client.player) || BrimstoneFireData.isOnBrimstoneFire(client.player)) {
             ci.cancel();
         }
     }
 
-    // [VanillaCopy] uses different texture for fire overlay
-    @Unique private static void renderHolyFireOverlay(Minecraft client, PoseStack matrices) {
+    @Unique
+    private static void renderHolyFireOverlay(
+            Minecraft client,
+            PoseStack matrices
+    ) {
+        renderFireOverlay(client, matrices, ElementalSynergies.id("block/holy_fire_1"));
+    }
+
+    @Unique
+    private static void renderBrimstoneFireOverlay(
+            Minecraft client,
+            PoseStack matrices
+    ) {
+        renderFireOverlay(client, matrices, ElementalSynergies.id("block/brimstone_fire_1"));
+    }
+
+    @Unique
+    private static void renderFireOverlay(
+            Minecraft client,
+            PoseStack matrices,
+            net.minecraft.resources.ResourceLocation texture
+    ) {
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
         RenderSystem.depthFunc(519);
         RenderSystem.depthMask(false);
         RenderSystem.enableBlend();
+
         TextureAtlasSprite sprite = client
-            .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-            .apply(ElementalSynergies.id("block/holy_fire_1"));
+                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                .apply(texture);
+
         RenderSystem.setShaderTexture(0, sprite.atlasLocation());
+
         float f = sprite.getU0();
         float g = sprite.getU1();
         float h = (f + g) / 2.0F;
+
         float i = sprite.getV0();
         float j = sprite.getV1();
         float k = (i + j) / 2.0F;
+
         float l = sprite.uvShrinkRatio();
+
         float m = Mth.lerp(l, f, h);
         float n = Mth.lerp(l, g, h);
         float o = Mth.lerp(l, i, k);
         float p = Mth.lerp(l, j, k);
 
-        for (
-            int r = 0;
-            r < 2;
-            ++r
-        ) {
+        for (int r = 0; r < 2; ++r) {
             matrices.pushPose();
-            matrices.translate((float) (-(r * 2 - 1)) * 0.24F, -0.3F, 0.0F);
+
+            matrices.translate(
+                    (float) (-(r * 2 - 1)) * 0.24F,
+                    -0.3F,
+                    0.0F
+            );
+
             matrices.mulPose(Axis.YP.rotationDegrees((float) (r * 2 - 1) * 10.0F));
-            Matrix4f matrix4f = matrices
-                .last()
-                .pose();
-            BufferBuilder bufferBuilder = Tesselator
-                .getInstance()
-                .begin(
-                    VertexFormat.Mode.QUADS,
-                    DefaultVertexFormat.POSITION_TEX_COLOR
-                );
+            Matrix4f matrix = matrices.last().pose();
+            BufferBuilder bufferBuilder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+
             bufferBuilder
-                .addVertex(matrix4f, -0.5F, -0.5F, -0.5F)
-                .setUv(n, p)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+                    .addVertex(matrix, -0.5F, -0.5F, -0.5F)
+                    .setUv(n, p)
+                    .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+
             bufferBuilder
-                .addVertex(matrix4f, 0.5F, -0.5F, -0.5F)
-                .setUv(m, p)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+                    .addVertex(matrix, 0.5F, -0.5F, -0.5F)
+                    .setUv(m, p)
+                    .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+
             bufferBuilder
-                .addVertex(matrix4f, 0.5F, 0.5F, -0.5F)
-                .setUv(m, o)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+                    .addVertex(matrix, 0.5F, 0.5F, -0.5F)
+                    .setUv(m, o)
+                    .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+
             bufferBuilder
-                .addVertex(matrix4f, -0.5F, 0.5F, -0.5F)
-                .setUv(n, o)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+                    .addVertex(matrix, -0.5F, 0.5F, -0.5F)
+                    .setUv(n, o)
+                    .setColor(1.0F, 1.0F, 1.0F, 0.9F);
+
             BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
+
             matrices.popPose();
         }
 
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
         RenderSystem.depthFunc(515);
-
-    }@Unique private static void renderBrimstoneFireOverlay(Minecraft client, PoseStack matrices) {
-        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        RenderSystem.depthFunc(519);
-        RenderSystem.depthMask(false);
-        RenderSystem.enableBlend();
-        TextureAtlasSprite sprite = client
-            .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-            .apply(ElementalSynergies.id("block/brimstone_fire_1"));
-        RenderSystem.setShaderTexture(0, sprite.atlasLocation());
-        float f = sprite.getU0();
-        float g = sprite.getU1();
-        float h = (f + g) / 2.0F;
-        float i = sprite.getV0();
-        float j = sprite.getV1();
-        float k = (i + j) / 2.0F;
-        float l = sprite.uvShrinkRatio();
-        float m = Mth.lerp(l, f, h);
-        float n = Mth.lerp(l, g, h);
-        float o = Mth.lerp(l, i, k);
-        float p = Mth.lerp(l, j, k);
-
-        for (
-            int r = 0;
-            r < 2;
-            ++r
-        ) {
-            matrices.pushPose();
-            matrices.translate((float) (-(r * 2 - 1)) * 0.24F, -0.3F, 0.0F);
-            matrices.mulPose(Axis.YP.rotationDegrees((float) (r * 2 - 1) * 10.0F));
-            Matrix4f matrix4f = matrices
-                .last()
-                .pose();
-            BufferBuilder bufferBuilder = Tesselator
-                .getInstance()
-                .begin(
-                    VertexFormat.Mode.QUADS,
-                    DefaultVertexFormat.POSITION_TEX_COLOR
-                );
-            bufferBuilder
-                .addVertex(matrix4f, -0.5F, -0.5F, -0.5F)
-                .setUv(n, p)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
-            bufferBuilder
-                .addVertex(matrix4f, 0.5F, -0.5F, -0.5F)
-                .setUv(m, p)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
-            bufferBuilder
-                .addVertex(matrix4f, 0.5F, 0.5F, -0.5F)
-                .setUv(m, o)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
-            bufferBuilder
-                .addVertex(matrix4f, -0.5F, 0.5F, -0.5F)
-                .setUv(n, o)
-                .setColor(1.0F, 1.0F, 1.0F, 0.9F);
-            BufferUploader.drawWithShader(bufferBuilder.buildOrThrow());
-            matrices.popPose();
-        }
-
-        RenderSystem.disableBlend();
-        RenderSystem.depthMask(true);
-        RenderSystem.depthFunc(515);
-
     }
 
 }

@@ -3,8 +3,8 @@
   "render_type": "cutout",
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "elemental_synergies:items/misc/holy_igniter",
-    "layer1": "elemental_synergies:items/misc/holy_igniter_glowmask"
+    "layer0": "elemental_synergies:items/misc/holy_lighter",
+    "layer1": "elemental_synergies:items/misc/holy_lighter_glowmask"
   },
   "neoforge_data": {
     "layers": {

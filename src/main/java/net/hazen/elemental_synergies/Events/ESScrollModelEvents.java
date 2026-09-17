@@ -1,5 +1,6 @@
-package net.hazen.elemental_synergies.Mixins.ScrollModel;
+package net.hazen.elemental_synergies.Events;
 
+import net.hazen.elemental_synergies.ESUtilities.ScrollTextureRegistry;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -27,4 +28,5 @@ public final class ESScrollModelEvents {
             event.register(ModelResourceLocation.standalone(modelLocation));
         }
     }
+
 }

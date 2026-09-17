@@ -1,9 +1,8 @@
-package net.hazen.elemental_synergies.Mixins.ScrollModel;
+package net.hazen.elemental_synergies.ESUtilities;
 
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import net.hazen.elemental_synergies.ElementalSynergies;
 import net.hazen.elemental_synergies.Spells.ESSpellRegistries;
-import net.hazen.hazennstuff.HazenNStuff;
 import net.minecraft.resources.ResourceLocation;
 
 import java.util.Collections;

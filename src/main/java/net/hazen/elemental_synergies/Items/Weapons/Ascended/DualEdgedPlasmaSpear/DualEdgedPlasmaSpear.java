@@ -38,12 +38,6 @@ public class DualEdgedPlasmaSpear extends ExtendedSwordItem implements GeoItem {
         );
     }
 
-    private void playPlayerAnimation(Player player, AnimationHolder animation) {
-        animation.getForPlayer().ifPresent(playerAnimation ->
-                AnimationHelper.animatePlayerStart(player, playerAnimation)
-        );
-    }
-
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
